@@ -14,6 +14,7 @@
     * [buy](#api.Astra.buy)
     * [sell](#api.Astra.sell)
     * [cancel](#api.Astra.cancel)
+    * [sheet\_order](#api.Astra.sheet_order)
     * [kill](#api.Astra.kill)
 
 <a id="api"></a>
@@ -68,6 +69,7 @@ def connect()
 HTS 프로세스를 실행하고 자동 로그인을 시도합니다.
 
 HTS 로딩 대기 및 메인 윈도우 활성화 과정을 포함합니다.
+새 버전이 출시된 경우 다운로드 안내를 출력합니다.
 
 <a id="api.Astra.get_price"></a>
 
@@ -209,6 +211,34 @@ def cancel()
 ```
 
 현재 활성화된 주문창의 모든 미체결 주문을 일괄 취소합니다.
+
+<a id="api.Astra.sheet_order"></a>
+
+## sheet\_order
+
+```python
+def sheet_order(sheet_id, sheet_name)
+```
+
+구글 시트의 주문표를 읽어 시트 주문을 1회 실행합니다.
+
+시트의 옵션(상태 확인, 기존 주문 취소, 대기시간, 스탠바이 등)에 따라
+현재 상태를 시트에 기록한 뒤, 주문표(L~O열: 구분/거래방법/가격/수량)에
+적힌 주문을 위에서부터 순서대로 접수합니다.
+
+connect() 이후에 호출해야 하며, 대상 구글 시트는 프로그램 계정
+(astra-sheet@astra-sheet.iam.gserviceaccount.com)에 편집자 권한으로
+공유되어 있어야 합니다. sheet_name 시트가 없으면 자동으로 생성합니다.
+
+**Arguments**:
+
+- `sheet_id` _str_ - 구글 시트 ID 또는 URL
+- `sheet_name` _str_ - 주문표가 있는 시트(탭) 이름
+  
+
+**Returns**:
+
+- `list[list[str]]` - 접수한 주문 목록. 각 항목은 [구분, 거래방법, 가격, 수량, 종목명]
 
 <a id="api.Astra.kill"></a>
 
